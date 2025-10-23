@@ -1,0 +1,74 @@
+
+METADATA DATASET HEALTH & FITNESS
+================================================================================
+
+INFORMASI UMUM:
+- Filename: health_fitness_raw.csv
+- Total Records: 200
+- Total Columns: 12
+- Missing Values: 15
+- Created: 2025-10-06 08:12:55
+
+DESKRIPSI VARIABEL:
+
+1. ID (int): Identifier unik untuk setiap record (1-200)
+
+2. Usia (int): Usia partisipan dalam tahun
+   - Range: 18-65 tahun
+   - Distribution: Uniform
+
+3. Jenis_Kelamin (str): Jenis kelamin partisipan
+   - Kategori: 'Pria', 'Wanita'
+   - Tipe: Nominal
+
+4. Tinggi_Badan (float): Tinggi badan dalam cm
+   - Mean: 165 cm
+   - Std: 10 cm
+   - Distribution: Normal
+
+5. Berat_Badan (float): Berat badan dalam kg
+   - Mean: 70 kg
+   - Std: 15 kg
+   - Distribution: Normal
+   - Missing: 5 values
+
+6. Tekanan_Darah_Sistol (float): Tekanan darah sistol dalam mmHg
+   - Mean: 120 mmHg
+   - Std: 15 mmHg
+   - Distribution: Normal
+   - Missing: 5 values
+
+7. Detak_Jantung (float): Detak jantung istirahat dalam bpm
+   - Mean: 75 bpm
+   - Std: 10 bpm
+   - Distribution: Normal
+
+8. Jam_Olahraga_Mingguan (float): Jam olahraga per minggu
+   - Distribution: Exponential (skewed right)
+   - Lambda: 3
+
+9. Kalori_Harian (float): Intake kalori harian
+   - Mean: 2000 kalori
+   - Std: 300 kalori
+   - Distribution: Normal
+
+10. Jam_Tidur (float): Durasi tidur per hari dalam jam
+    - Mean: 7 jam
+    - Std: 1.5 jam
+    - Distribution: Normal
+    - Missing: 5 values
+
+11. Skor_Stress (int): Skor tingkat stress subjektif
+    - Range: 1-10
+    - Tipe: Diskrit
+
+12. Level_Aktivitas (str): Kategori level aktivitas fisik
+    - Kategori: 'Rendah', 'Sedang', 'Tinggi'
+    - Tipe: Ordinal
+
+CATATAN KHUSUS:
+- Dataset mengandung outliers yang sengaja diinjeksi untuk pembelajaran
+- Missing values bersifat random (MCAR - Missing Completely At Random)
+- Jam_Olahraga_Mingguan memiliki distribusi skewed untuk latihan transformasi
+
+================================================================================
