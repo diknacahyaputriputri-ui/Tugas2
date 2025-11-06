@@ -17,3 +17,11 @@ Route::get('/tentang', function () {
 Route::get('/layanan', function () {
     return view('layanan');
 });
+
+Route::get('/artikel', function () {
+    return view('artikel');
+});
+
+Route::get('/hubungi', function () {
+    return view('hubungi');
+});

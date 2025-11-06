@@ -17,35 +17,50 @@
     }
 
   /* ===== HERO SECTION (GAMBAR GEDUNG + TULISAN) ===== */
-  .hero-about {
-     position: relative;
-     width: 100%;
-     height: 60vh;
-     background: url('{{ asset('images/images/studytour.png') }}') center/cover no-repeat;
-     display: flex;
-     align-items: center;
-     justify-content: center;
-     overflow: hidden;
-     }
+.hero-about {
+  position: relative;
+  width: 100%;
+  height: 60vh;
+  background: url('{{ asset('images/images/studytour.png') }}') center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
 
-  /* Gradasi overlay */
- .hero-about::before {
-    content: "";
-     position: absolute;
-     top: 0; left: 0;
-     width: 100%; height: 100%;
-     background: linear-gradient(90deg, rgba(91,27,109,0.8), rgba(74,144,226,0.4));
-     z-index: 1;
-     }
+/* Gradasi overlay — ungu ke biru lembut transparan */
+.hero-about::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    rgba(74, 23, 96, 0.85) 0%,
+    rgba(74, 23, 96, 0.5) 25%,
+    rgba(74, 23, 96, 0.2) 45%,
+    rgba(74, 23, 96, 0) 60%
+  );
+  z-index: 1;
+}
 
-  /* Tulisan di pojok kiri bawah */
-  .hero-bottom-left {
-    position: absolute;
-     bottom: 20px;   /* lebih rendah */
-     left: 30px;     /* agak ke kiri */
-     z-index: 2;
-    }
+/* Tulisan di pojok kiri bawah */
+.hero-bottom-left {
+  position: absolute;
+  bottom: 20px;
+  left: 30px;
+  z-index: 2;
+}
 
+.hero-bottom-left h2 {
+  color: #fff;
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
 
   .hero-bottom-left h2 {
       color: #fff;
@@ -186,20 +201,43 @@
 
     .btn-gradient-oval:hover {opacity: 0.85;}
 
-    .footer {
-      background: linear-gradient(90deg, #4a1760, #2f73c0);
-      color: #fff;
-      text-align: center;
-      padding: 20px 0;
-      font-size: 14px;
-      margin-top: 80px;
+    /* ================= FOOTER ================= */
+    .footer-top {
+    background: #f9f9f9;
+    text-align: center;
+    padding: 40px 20px;
+    border-top: 1px solid #ddd;
+     }
+
+    .footer-top h3 {
+     font-size: 16px;
+     margin-bottom: 10px;
+     color: #333;
+     letter-spacing: 1px;   
+     }
+
+    .footer-top p {
+     font-size: 14px;
+     color: #666;
+     line-height: 1.5;
+     }
+
+    .footer-top strong {
+     display: block;
+     margin-top: 10px;
+     font-weight: 700;
+     color: #000;
+     }
+
+    .footer-bottom {
+     background: linear-gradient(to right, #5b2c83, #3b91cf);
+     color: white;
+     text-align: center;
+     padding: 8px 0;
+     font-size: 13px;
+     font-family: 'Ubuntu', sans-serif;
     }
 
-    @media (max-width: 768px) {
-      .hero-content h1 { font-size: 28px; }
-      .profil-section { padding: 80px 30px 40px; }
-      .profil-images img { width: 100%; }
-    }
   </style>
 </head>
 <body>
@@ -240,8 +278,7 @@
   <!-- PROFIL -->
   <section class="profil-section">
     <h2>PROFIL</h2>
-    <p>Didirikan pada tahun 2018, INAKLUG telah menjadi pionir dalam layanan konsultasi pendidikan internasional di Indonesia. Kami berkomitmen membantu generasi muda Indonesia mewujudkan impian studi dan karier di luar negeri.</p>
-
+    <p>Didirikan pada tahun 2018, ini membuktikan bahwa INAKLUG merupakan konsultan pendidikan internasional yang berpengalaman, terbesar, terpercaya, dan juga memiliki jam terbang tinggi untuk melayani para anak-anak muda Indonesia untuk menuntut ilmu di berbagai negara maju dunia.</p>
     <div class="profil-images">
       <img src="{{ asset('images/images/visi.png') }}" alt="Siswa berdiskusi">
       <img src="{{ asset('images/images/misi.png') }}" alt="Mahasiswa belajar VR">
@@ -250,11 +287,11 @@
     <div class="visi-misi">
       <div class="visi">
         <h3>VISI</h3>
-        <p>Membangun sumber daya manusia Indonesia yang berdaya saing tinggi, tangguh secara internasional, dan memiliki karakter kepemimpinan yang profesional di era globalisasi.</p>
+        <p>Membangun Sumber Daya Indonesia yang mempunyai daya saing tinggi, tangguh secara internasional untuk menghadapi persaingan di era globalisasi serta membangun karakter pemimpin Indonesia masa depan yang tangguh, mandiri, dan profesional.</p>
       </div>
       <div class="misi">
         <h3>MISI</h3>
-        <p>Memfasilitasi siswa Indonesia menempuh pendidikan di lebih dari 25 negara maju dunia dengan layanan profesional serta memberikan konsultasi komprehensif dalam aspek sosial, budaya, dan pendidikan.</p>
+        <p>Membangun Sumber Daya Indonesia yang mempunyai daya saing tinggi, tangguh secara internasional untuk menghadapi persaingan di era globalisasi serta membangun karakter pemimpin Indonesia masa depan yang tangguh, mandiri, dan profesional.</p>
       </div>
     </div>
   </section>
@@ -271,7 +308,7 @@
     <h3>KANTOR PUSAT</h3>
     <p>
       Gedung Ir. H. M. Suseno - Jl. R.P Soeroso No.6, Menteng, Jakarta Pusat<br>
-      Phone : (+62 21) 398 38706 - Fax: (+62 21) 316 1701<br>
+      Phone : (+62 21) 398 38706<br>
     </p>
     <div class="btn-group">
       <button class="btn-gradient-oval">LOKASI KAMI</button>
@@ -279,9 +316,9 @@
     </div>
   </section>
 
-  <footer class="footer">
-    <p>copyright @ 2020 - Inaklug Indonesia | Hak cipta dilindungi undang-udang.</p>
-  </footer>
+  <footer class="footer-bottom">
+  <p>copyright @ 2020 - Inaklug Indonesia | Hak cipta dilindungi undang-undang.</p>
+</footer>
 
 </body>
 </html>

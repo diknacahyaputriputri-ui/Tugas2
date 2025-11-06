@@ -8,6 +8,9 @@
   <!-- Google Font -->
   <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;700&display=swap" rel="stylesheet">
 
+  <!-- Font Awesome -->
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
   <!-- CSS -->
   <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 </head>
@@ -15,18 +18,17 @@
 
   <!-- NAVBAR -->
   <div class="navbar">
-  <div class="logo">
-  <img src="{{ asset('images/images/inaklug.png') }}" alt="Logo Inaklug">
-  <span>Inaklug</span>
-  </div>
+    <div class="logo">
+      <img src="{{ asset('images/images/inaklug.png') }}" alt="Logo Inaklug">
+      <span>Inaklug</span>
+    </div>
 
     <div class="nav-center">
-      <!-- ✅ ubah semua link supaya sesuai dengan route yang ada -->
       <a href="{{ url('/') }}" class="active">Home</a>
       <a href="{{ url('/tentang') }}">Tentang Kami</a>
       <a href="{{ url('/layanan') }}">Layanan Kami</a>
-      <a href="#">Artikel</a>
-      <a href="#hubungi">Hubungi Kami</a>
+      <a href="{{ url('/artikel') }}">Artikel</a>
+      <a href="{{ url('/hubungi') }}">Hubungi Kami</a>
     </div>
 
     <div class="nav-right">
@@ -52,8 +54,8 @@
     </div>
   </section>
 
- <!-- TENTANG -->
- <section class="tentang">
+  <!-- TENTANG KAMI -->
+  <section class="tentang">
     <h2>TENTANG KAMI</h2>
     <p>
       INAKLUG adalah Konsultan Pendidikan Internasional di Indonesia yang sudah 
@@ -63,31 +65,31 @@
   </section>
 
   <!-- LAYANAN KAMI -->
-<section id="layanan" class="section layanan">
-  <h2 class="section-title">Layanan Kami</h2>
+  <section id="layanan" class="section layanan">
+    <h2 class="section-title">Layanan Kami</h2>
 
-  <div class="cards">
-    @php
-      $layanan = [
-        ['img'=>'bachelor.png','title'=>'Studi S1 - Bachelor'],
-        ['img'=>'master.png','title'=>'Studi S2 - Master'],
-        ['img'=>'phd.jpg','title'=>'Studi S3 - Ph.D'],
-        ['img'=>'kursus.png','title'=>'Kursus Bahasa Asing'],
-        ['img'=>'studytour.png','title'=>'Study Tour'],
-        ['img'=>'ausbildung.jpg','title'=>'Ausbildung']
-      ];
-    @endphp
+    <div class="cards">
+      @php
+        $layanan = [
+          ['img'=>'bachelor.png','title'=>'Studi S1 - Bachelor'],
+          ['img'=>'master.png','title'=>'Studi S2 - Master'],
+          ['img'=>'phd.jpg','title'=>'Studi S3 - Ph.D'],
+          ['img'=>'kursus.png','title'=>'Kursus Bahasa Asing'],
+          ['img'=>'studytour.png','title'=>'Study Tour'],
+          ['img'=>'ausbildung.jpg','title'=>'Ausbildung']
+        ];
+      @endphp
 
-    @foreach($layanan as $item)
-    <article class="card">
-      <img src="{{ asset('images/images/'.$item['img']) }}" alt="{{ $item['title'] }}">
-      <div class="overlay-layanan"></div>
-      <div class="left-line"></div>
-      <h3 class="card-title">{{ $item['title'] }}</h3>
-    </article>
-    @endforeach
-  </div>
-</section>
+      @foreach($layanan as $item)
+      <article class="card">
+        <img src="{{ asset('images/images/'.$item['img']) }}" alt="{{ $item['title'] }}">
+        <div class="overlay-layanan"></div>
+        <div class="left-line"></div>
+        <h3 class="card-title">{{ $item['title'] }}</h3>
+      </article>
+      @endforeach
+    </div>
+  </section>
 
   <!-- MITRA -->
   <section class="section mitra">
@@ -112,105 +114,98 @@
   </section>
 
   <!-- ARTIKEL -->
-<section id="artikel" class="section artikel">
-  <h2 class="section-title">Artikel Terbaru</h2>
-  <div class="article-grid">
-    <article class="article-card">
-      <img src="{{ asset('images/images/studijerman.png') }}" alt="">
-      <h4>5 Fakta yang Harus Kamu Ketahui Sebelum Studi ke Jerman</h4>
-    </article>
-    <article class="article-card">
-      <img src="{{ asset('images/images/korona.png') }}" alt="">
-      <h4>Uni Eropa Menghadapi Virus Korona</h4>
-    </article>
-    <article class="article-card">
-      <img src="{{ asset('images/images/bahasajerman.png') }}" alt="">
-      <h4>Belajar Bahasa Jerman Bersama Goethe Institut</h4>
-    </article>
-    <article class="article-card">
-      <img src="{{ asset('images/images/gatescambride.png') }}" alt="">
-      <h4>Apa Itu Gates Cambridge? Yuk Cari Tahu</h4>
-    </article>
-  </div>
-  <div class="lihat-lainnya">
-    <a href="#" class="btn-lainnya">Lainnya</a>
-  </div>
-</section>
+  <section id="artikel" class="section artikel">
+    <h2 class="section-title">Artikel Terbaru</h2>
+    <div class="article-grid">
+      <article class="article-card">
+        <img src="{{ asset('images/images/studijerman.png') }}" alt="">
+        <h4>5 Fakta yang Harus Kamu Ketahui Sebelum Studi ke Jerman</h4>
+      </article>
+      <article class="article-card">
+        <img src="{{ asset('images/images/korona.png') }}" alt="">
+        <h4>Uni Eropa Menghadapi Virus Korona</h4>
+      </article>
+      <article class="article-card">
+        <img src="{{ asset('images/images/bahasajerman.png') }}" alt="">
+        <h4>Belajar Bahasa Jerman Bersama Goethe Institut</h4>
+      </article>
+      <article class="article-card">
+        <img src="{{ asset('images/images/gatescambride.png') }}" alt="">
+        <h4>Apa Itu Gates Cambridge? Yuk Cari Tahu</h4>
+      </article>
+    </div>
+    <div class="lihat-lainnya">
+      <a href="#" class="btn-lainnya">ARTIKEL LAINNYA</a>
+    </div>
+  </section>
 
   <!-- HUBUNGI KAMI -->
-<section class="hubungi-section" id="hubungi">
-  <style>
-    /* ---------- HUBUNGI KAMI SECTION ---------- */
-    .hubungi-section {
-      text-align: center;
-      padding: 80px 20px;
-      font-family: 'Ubuntu', sans-serif;
-      background: #fff;
-    }
+  <section class="hubungi-section" id="hubungi">
+    <style>
+      .hubungi-section {
+        text-align: center;
+        padding: 80px 20px;
+        font-family: 'Ubuntu', sans-serif;
+        background: #fff;
+      }
+      .hubungi-section h2 {
+        font-size: 2.2rem;
+        font-weight: 700;
+        color: #333;
+        margin-bottom: 10px;
+      }
+      .hubungi-section h3 {
+        font-size: 1.4rem;
+        font-weight: 500;
+        color: #000;
+        margin-bottom: 25px;
+      }
+      .hubungi-section p {
+        font-size: 1.1rem;
+        line-height: 1.8;
+        color: #000;
+        margin-bottom: 50px;
+      }
+      .btn-group {
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        flex-wrap: wrap;
+      }
+      .btn-gradient-oval {
+        background: linear-gradient(to right, #601880, #2b68c0);
+        border: none;
+        color: #fff;
+        padding: 16px 40px;
+        border-radius: 50px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.3s ease;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+      }
+      .btn-gradient-oval:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+      }
+    </style>
 
-    .hubungi-section h2 {
-      font-size: 2.2rem;
-      font-weight: 700;
-      color: #333;
-      margin-bottom: 10px;
-    }
+    <h2>HUBUNGI KAMI</h2>
+    <h3>KANTOR PUSAT</h3>
+    <p>
+      Gedung Ir. H. M. Suseno - Jl. R.P Soeroso No.6, Menteng, Jakarta Pusat<br>
+      Phone : (+62 21) 398 38706<br>
+    </p>
+    <div class="btn-group">
+      <button class="btn-gradient-oval">LOKASI KAMI</button>
+      <button class="btn-gradient-oval">KIRIM PESAN</button>
+    </div>
+  </section>
 
-    .hubungi-section h3 {
-      font-size: 1.4rem;
-      font-weight: 500;
-      color: #444;
-      margin-bottom: 25px;
-    }
-
-    .hubungi-section p {
-      font-size: 1.1rem;
-      line-height: 1.8;
-      color: #555;
-      margin-bottom: 50px;
-    }
-
-    .btn-group {
-      display: flex;
-      justify-content: center;
-      gap: 40px;
-      flex-wrap: wrap;
-    }
-
-    /* ---------- GRADIENT OVAL BUTTON ---------- */
-    .btn-gradient-oval {
-      background: linear-gradient(to right, #601880, #2b68c0);
-      border: none;
-      color: #fff;
-      padding: 16px 40px;
-      border-radius: 50px;
-      font-size: 1.1rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.3s ease;
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
-    }
-
-    .btn-gradient-oval:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
-    }
-  </style>
-
-  <h2>HUBUNGI KAMI</h2>
-  <h3>KANTOR PUSAT</h3>
-  <p>
-    Gedung Ir. H. M. Suseno - Jl. R.P Soeroso No.6, Menteng, Jakarta Pusat<br>
-    Phone : (+62 21) 398 38706 - Fax: (+62 21) 316 1701<br>
-  </p>
-  <div class="btn-group">
-    <button class="btn-gradient-oval">LOKASI KAMI</button>
-    <button class="btn-gradient-oval">KIRIM PESAN</button>
-  </div>
-</section>
-
-<footer class="footer">
-    <p>copyright @ 2020 - Inaklug Indonesia | Hak cipta dilindungi undang-udang.</p>
-  </footer>
+    <!-- FOOTER -->
+  <footer class="footer-bottom">
+   <p>copyright @ 2020 - Inaklug Indonesia | Hak cipta dilindungi undang-undang.</p>
+</footer>
 
 </body>
 </html>
